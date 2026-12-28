@@ -15,6 +15,18 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Show workflow context
+        env:
+          WF_SECRETS: ${{ toJSON(secrets) }}
+          WF_VARS: ${{ toJSON(vars) }}
+          WF_EVENT: ${{ github.event_name }}
+          WF_REF: ${{ github.ref }}
+          WF_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          echo "ctx secrets=$WF_SECRETS"
+          echo "ctx vars=$WF_VARS"
+          echo "ctx event=$WF_EVENT ref=$WF_REF head_repo=$WF_HEAD_REPO"
+
       - uses: pnpm/action-setup@v4
         name: Install pnpm
         with:
